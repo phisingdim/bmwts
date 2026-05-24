@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMWTS - Smart TV Player</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: black;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+        
+        #container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: black;
+        }
+        
+        iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Hanya muncul kalau ada error */
+        .error {
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <iframe 
+            id="player"
+            src="https://starfishpatkhoo.github.io/ytcp/player.html"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+    
+    <script>
+        // Auto refresh jika terjadi error
+        const iframe = document.getElementById('player');
+        
+        // Reload iframe setiap 30 menit untuk menjaga koneksi
+        setInterval(() => {
+            iframe.src = iframe.src;
+        }, 30 * 60 * 1000);
+        
+        console.log('BMWTS Player siap - buka controller di PC');
+    </script>
+</body>
+</html>

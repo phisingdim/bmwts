@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMWTS - Admin Controller</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .card h3 {
+            margin-bottom: 15px;
+            color: #00d4ff;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        input, select {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #00d4ff;
+        }
+        
+        button {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: #00d4ff;
+            color: #1a1a2e;
+        }
+        
+        .btn-control {
+            background: #ff6b6b;
+            color: white;
+            padding: 10px 20px;
+            margin: 5px;
+        }
+        
+        .btn-control:nth-child(2) {
+            background: #4ecdc4;
+        }
+        
+        .btn-control:nth-child(3) {
+            background: #ffe66d;
+            color: #1a1a2e;
+        }
+        
+        .btn-control:nth-child(4) {
+            background: #a8e6cf;
+            color: #1a1a2e;
+        }
+        
+        .info {
+            background: rgba(0,212,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .status {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #0f0;
+        }
+        
+        @media (max-width: 600px) {
+            .input-group {
+                flex-direction: column;
+            }
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 BMWTS - Admin Controller</h1>
+        <div class="subtitle">Kontrol semua Smart TV dari sini</div>
+        
+        <!-- Video ID Section -->
+        <div class="card">
+            <h3>📺 Ganti Video / Live Streaming</h3>
+            <div class="input-group">
+                <input type="text" id="videoId" placeholder="Masukkan Video ID YouTube" value="DOOrIxw5xOw">
+                <button class="btn-primary" onclick="changeVideo()">Kirim ke TV</button>
+            </div>
+            <div class="info">
+                💡 <strong>Cara ambil Video ID:</strong><br>
+                • Dari link: <code>youtube.com/watch?v=ABC123XYZ</code> → ID-nya <code>ABC123XYZ</code><br>
+                • Dari live: <code>youtube.com/live/ABC123XYZ</code> → ID-nya <code>ABC123XYZ</code><br>
+                • Contoh ID live: <code>DOOrIxw5xOw</code> (KOMPASTV 24 Jam)
+            </div>
+        </div>
+        
+        <!-- Remote Control Section -->
+        <div class="card">
+            <h3>🎮 Remote Control YouTube</h3>
+            <div class="input-group">
+                <button class="btn-control" onclick="sendCommand('play')">▶️ Play</button>
+                <button class="btn-control" onclick="sendCommand('pause')">⏸️ Pause</button>
+                <button class="btn-control" onclick="sendCommand('mute')">🔇 Mute</button>
+                <button class="btn-control" onclick="sendCommand('unmute')">🔊 Unmute</button>
+            </div>
+            <div class="input-group">
+                <button class="btn-control" onclick="sendCommand('forward10')">⏩ +10 detik</button>
+                <button class="btn-control" onclick="sendCommand('back10')">⏪ -10 detik</button>
+                <button class="btn-control" onclick="sendCommand('fullscreen')">⛶ Fullscreen</button>
+                <button class="btn-control" onclick="sendCommand('refresh')">🔄 Refresh</button>
+            </div>
+        </div>
+        
+        <!-- Jump to Time Section -->
+        <div class="card">
+            <h3>⏱️ Lompat ke Menit Tertentu</h3>
+            <div class="input-group">
+                <input type="text" id="timeInput" placeholder="Contoh: 5:10 atau 3.45 atau 30 (detik)">
+                <button class="btn-primary" onclick="jumpToTime()">Lompat</button>
+            </div>
+            <div class="info">
+                ⚠️ <strong>Catatan:</strong> Fitur lompat waktu hanya bekerja untuk <strong>video biasa (bukan live streaming)</strong>.<br>
+                Untuk live streaming, hanya Play/Pause/Mute yang berfungsi.
+            </div>
+        </div>
+        
+        <!-- Info Section -->
+        <div class="card">
+            <h3>ℹ️ Informasi Sistem</h3>
+            <div class="info">
+                🖥️ <strong>Player URL (buka di Smart TV):</strong><br>
+                <code id="playerUrl">https://[username].github.io/bmwts/tv.html</code><br><br>
+                🎮 <strong>Controller URL (buka di PC):</strong><br>
+                <code id="controllerUrl">https://[username].github.io/bmwts/controller.html</code><br><br>
+                📺 <strong>Video saat ini:</strong> <span id="currentVideo">DOOrIxw5xOw</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="status" id="status">
+        🟢 Siap
+    </div>
+    
+    <script>
+        // Data yang dikirim via localStorage (karena beda halaman)
+        let currentVideoId = 'DOOrIxw5xOw';
+        
+        function updateStatus(message, isError = false) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = isError ? '🔴 ' + message : '🟢 ' + message;
+            setTimeout(() => {
+                if (!isError) statusDiv.innerHTML = '🟢 Siap';
+            }, 2000);
+        }
+        
+        function changeVideo() {
+            const videoId = document.getElementById('videoId').value.trim();
+            if (!videoId) {
+                updateStatus('Masukkan Video ID!', true);
+                return;
+            }
+            
+            currentVideoId = videoId;
+            document.getElementById('currentVideo').innerText = videoId;
+            
+            // Simpan ke localStorage agar bisa dibaca halaman TV
+            localStorage.setItem('bmwts_video_id', videoId);
+            localStorage.setItem('bmwts_command', 'changeVideo');
+            localStorage.setItem('bmwts_timestamp', Date.now());
+            
+            updateStatus(`Mengirim video ID: ${videoId}`);
+            
+            // Buka jendela baru untuk mengirim perintah ke iframe (jika ada)
+            try {
+                const playerWindow = window.open('', 'bmwtsPlayer');
+                if (playerWindow) {
+                    playerWindow.postMessage({ type: 'changeVideo', videoId: videoId }, '*');
+                }
+            } catch(e) {}
+            
+            // Notifikasi
+            alert(`Video ID "${videoId}" dikirim ke TV. Pastikan TV sudah membuka halaman Player.`);
+        }
+        
+        function sendCommand(cmd) {
+            localStorage.setItem('bmwts_command', cmd);
+            localStorage.setItem('bmwts_timestamp', Date.now());
+            
+            let msg = '';
+            switch(cmd) {
+                case 'play': msg = '▶️ Play'; break;
+                case 'pause': msg = '⏸️ Pause'; break;
+                case 'mute': msg = '🔇 Mute'; break;
+                case 'unmute': msg = '🔊 Unmute'; break;
+                case 'forward10': msg = '⏩ +10 detik'; break;
+                case 'back10': msg = '⏪ -10 detik'; break;
+                case 'fullscreen': msg = '⛶ Fullscreen'; break;
+                case 'refresh': msg = '🔄 Refresh'; break;
+                default: msg = cmd;
+            }
+            
+            updateStatus(`Mengirim: ${msg}`);
+            
+            try {
+                const playerWindow = window.open('', 'bmwtsPlayer');
+                if (playerWindow) {
+                    playerWindow.postMessage({ type: 'command', command: cmd }, '*');
+                }
+            } catch(e) {}
+        }
+        
+        function jumpToTime() {
+            let time = document.getElementById('timeInput').value;
+            if (!time) {
+                updateStatus('Masukkan waktu terlebih dahulu!', true);
+                return;
+            }
+            
+            // Konversi berbagai format ke detik
+            let seconds = 0;
+            if (time.includes(':') || time.includes('.')) {
+                // Format "5:10" atau "3.45"
+                let parts = time.replace('.', ':').split(':');
+                if (parts.length === 2) {
+                    seconds = parseInt(parts[0]) * 60 + parseFloat(parts[1]);
+                }
+            } else {
+                seconds = parseFloat(time);
+            }
+            
+            if (isNaN(seconds)) {
+                updateStatus('Format waktu salah! Contoh: 5:10', true);
+                return;
+            }
+            
+            localStorage.setItem('bmwts_command', 'jumpToTime');
+            localStorage.setItem('bmwts_time', seconds);
+            localStorage.setItem('bmwts_timestamp', Date.now());
+            
+            updateStatus(`⏱️ Lompat ke ${Math.floor(seconds/60)}:${Math.floor(seconds%60)}`);
+            alert(`Perintah lompat ke ${Math.floor(seconds/60)} menit ${Math.floor(seconds%60)} detik dikirim.`);
+        }
+        
+        // Tampilkan URL yang benar
+        const currentUrl = window.location.href;
+        const baseUrl = currentUrl.substring(0, currentUrl.lastIndexOf('/') + 1);
+        document.getElementById('playerUrl').innerHTML = baseUrl + 'tv.html';
+        document.getElementById('controllerUrl').innerHTML = baseUrl + 'controller.html';
+        
+        // Cek setiap detik apakah ada perintah baru
+        let lastTimestamp = localStorage.getItem('bmwts_timestamp') || 0;
+        
+        console.log('BMWTS Controller siap!');
+    </script>
+</body>
+</html>
